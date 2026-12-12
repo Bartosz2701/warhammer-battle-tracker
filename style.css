@@ -5,6 +5,8 @@ body {
     padding: 32px;
 }
 
+/* HEADER SECTION */
+
 .header {
     display: flex;
     gap: 12px;
@@ -43,4 +45,44 @@ button {
     border: solid 1px #F59E0B;
     border-radius: 999px;
     padding: 6px 16px;
+}
+
+/* PLAYERS CARD SECTION */
+
+.player-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.player-card {
+    background-color: #1E293B;
+    border: solid 1px #334155;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.score-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.player-green {
+    display: flex;
+    color: #22c55e;
+    justify-content: center;
+}
+
+.player-blue {
+    display: flex;
+    color: #38BDF8;
+    justify-content: center;
+}
+
+.score-row span {
+    font-size: 20px;
+    font-weight: bold;
 }

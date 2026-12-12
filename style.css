@@ -39,6 +39,12 @@ button {
     border-radius: 8px;
 }
 
+button.active {
+    background-color: #38BDF8;
+    color: #0F172A;
+    font-weight: bold;
+}
+
 .movement-phase {
     background-color: #334155;
     color: #F59E0B;

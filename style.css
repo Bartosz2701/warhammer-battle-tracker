@@ -8,23 +8,39 @@ body {
 .header {
     display: flex;
     gap: 12px;
-}
-
-button {
-    border: none;
-    cursor: pointer;
-}
-
-.battle-reset {
-    background-color: red;
+    background-color: #1E293B;
+    border: solid 1px #334155; 
+    border-radius: 12px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
 }
 
 .turn {
- background-color: green;
+    background-color: #334155;
+    color: #F8FAFC;
+    border-radius: 8px;
+    padding: 8px 14px;
+}
+
+.phase-box {
+    display: flex;
+    align-items: cneter;
+    gap: 12px;
+}
+button {
+    border: none;
+    cursor: pointer;
+    background-color: #334155;  
+    color:#F8FAFC;
+    padding: 8px 14px;
+    border-radius: 8px;
 }
 
 .movement-phase {
-    background-color: orange;
+    background-color: #334155;
+    color: #F59E0B;
+    border: solid 1px #F59E0B;
     border-radius: 999px;
-    padding: 5px;
+    padding: 6px 16px;
 }

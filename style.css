@@ -197,3 +197,10 @@ input {
     border: solid 1px #EF4444;
 }
 
+@media (max-width: 768px) {
+    body {padding: 8px;}
+    .header {flex-direction: column; gap: 12px}
+    .player-grid {grid-template-columns: 1fr;}
+    .footer-top {flex-direction: column; gap: 12px;}
+    .dice-control {flex-wrap: wrap; justify-content: center;}
+}

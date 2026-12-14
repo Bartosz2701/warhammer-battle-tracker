@@ -1,17 +1,56 @@
 const rollBtn = document.getElementById("roll-btn");
 const score = document.getElementById("score");
+const diceCountInput = document.getElementById("dice-count");
+const diceSummary = document.getElementById("dice-summary");
+const diceTray = document.getElementById("dice-tray");
 
 
 // Roll Dice
 
 function rollDice () {
-    let result = Math.floor(Math.random() * 6) + 1;
-    
-    if(isPlusOneActive === true) {
-        score.textContent = result + 1;
-    } else {
-        score.textContent = result;
+    diceTray.innerHTML = "";
+    let results = [];
+    const count = Number(diceCountInput.value);
+
+    for (let i = 0; i < count; i++) {
+        let roll = Math.floor(Math.random() * 6) + 1;
+       if(isPlusOneActive && roll > 1 && roll < 6) {
+        roll++;
+       }
+        results.push(roll)
     }
+    results.sort((a, b) => b - a);
+    let totalScore = 0;
+    let counts = {6: 0, 5: 0, 4: 0, 3: 0, 2: 0, 1: 0};
+
+    results.forEach(roll => {
+        totalScore += roll;
+        counts[roll]++;
+
+        const dice = document.createElement("div");
+        dice.classList.add("dice");
+        dice.textContent = roll;
+        
+        if (roll === 6) {
+            dice.classList.add("crit")
+        }
+        if (roll === 1) {
+            dice.classList.add("fail")
+        }
+        diceTray.appendChild(dice);
+    });
+    score.textContent = totalScore;
+   
+    diceSummary.innerHTML = `
+    <span class="summary-badge crit">6: ${counts[6]}</span>
+    <span class="summary-badge">5: ${counts[5]}</span>
+    <span class="summary-badge">4: ${counts[4]}</span>
+    <span class="summary-badge">3: ${counts[3]}</span>
+    <span class="summary-badge">2: ${counts[2]}</span>
+    <span class="summary-badge fail">1: ${counts[1]}</span>
+`;
+
+
 }
 
 rollBtn.addEventListener("click", rollDice);
@@ -109,5 +148,7 @@ resetBtn.addEventListener("click", () => {
     score.textContent = "-";
     ["p1-vp", "p1-cp", "p2-vp", "p2-cp"].forEach(id => {
     document.getElementById(id).textContent = "0";
+    diceTray.innerHTML = "";
+    diceSummary.textContent = "";
 })
 });

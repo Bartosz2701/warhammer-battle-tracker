@@ -97,14 +97,23 @@ button.active {
 
 .dice-footer {
     display: flex;
+    flex-direction: column;
     justify-content: space-between;
-    align-items: center;
+    align-items: stretch;
+    gap: 16px;
     background-color: #1E293B;
     border: solid 1px #334155;
     border-radius: 12px;
     padding: 16px 24px;
     margin-top: 24px;
 }
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
 
 .dice-control {
     display: flex;
@@ -117,3 +126,74 @@ button.active {
     color: #0F172A;
     font-weight: bold;
 }
+
+/* DICE SUMMARY */
+
+input {
+    background-color: #0F172A;
+    color: #F8FAFC;
+    border: solid 1px #334155;
+    width: 70px;
+    padding: 9px;
+    border-radius: 8px;
+}
+
+.dice-tray {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+
+}
+
+.dice {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    width: 36px;
+    height: 36px;
+    background-color: #334155;
+    border-radius: 8px;
+}
+
+.dice.crit {
+    display: flex;
+    justify-content: center;
+    align-self: center;
+    background-color: #F59E0B;
+    color: #0F172A;
+}
+
+.dice.fail {
+    border: solid 1px red;
+    background-color: rgb(90, 1, 1);
+    color: #EF4444;
+}
+
+.dice-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-top: solid 1px #334155;
+    padding-top: 12px;
+}
+
+.summary-badge {
+    background-color: #0F172A;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.summary-badge.crit {
+    color: #F59E0B;
+    border: solid 1px #F59E0B;
+}
+
+.summary-badge.fail {
+    color: #EF4444;
+    border: solid 1px #EF4444;
+}
+

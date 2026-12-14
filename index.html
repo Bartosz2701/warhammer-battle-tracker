@@ -48,12 +48,19 @@
     </main>
 
     <footer class="dice-footer">
-        <span>Rzutnik kości (K6)</span>
-        <div class="dice-control">
-            <button class="dice-roll" id="roll-btn">Rzuć (K6)</button>
-            <span>Wynik: <strong id="score">-</strong></span>
+        <div class="footer-top">
+            <span>Rzutnik kości (K6)</span>
+            <div class="dice-control">
+                <input type="number" id="dice-count" value="1" min="1">
+                <button class="dice-roll" id="roll-btn">Rzuć (K6)</button>
+                <span>Wynik: <strong id="score">-</strong></span>
+            </div>
+            <button id="hit-modifier-btn">+1 do trafienia</button>
         </div>
-        <button id="hit-modifier-btn">+1 do trafienia</button>
+        <div class="footer-bottom">
+            <div class="dice-summary" id="dice-summary"></div>
+            <div class="dice-tray" id="dice-tray"></div>
+        </div>
     </footer>
 
     <script src="app.js"></script>

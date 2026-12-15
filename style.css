@@ -88,6 +88,30 @@ button.active {
     justify-content: center;
 }
 
+.player-input {
+    width: 100%;
+    text-align: center;
+    background-color: transparent;
+    border: none;
+    border-bottom: solid 1px #334155;
+    border-radius: 0;
+    margin-bottom: 8px;
+}
+
+.player-nick {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.player-faction {
+    font-size: 16px;
+}
+
+.player-input:focus {
+    outline: none;
+    border-bottom-color: #F59E0B;
+}
+
 .score-row span {
     font-size: 20px;
     font-weight: bold;
@@ -130,6 +154,7 @@ button.active {
 /* DICE SUMMARY */
 
 input {
+    align-items: center;
     background-color: #0F172A;
     color: #F8FAFC;
     border: solid 1px #334155;

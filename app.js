@@ -4,6 +4,11 @@ const diceCountInput = document.getElementById("dice-count");
 const diceSummary = document.getElementById("dice-summary");
 const diceTray = document.getElementById("dice-tray");
 
+const player1Nick = document.getElementById("player1-nick");
+const player1Faction = document.getElementById("player1-faction");
+const player2Nick = document.getElementById("player2-nick");
+const player2Faction = document.getElementById("player2-faction");
+
 
 // Roll Dice
 
@@ -146,6 +151,10 @@ resetBtn.addEventListener("click", () => {
     isPlusOneActive = false;
     modifierBtn.classList.remove("active");
     score.textContent = "-";
+    player1Nick.value = "";
+    player1Faction.value = "";
+    player2Nick.value = "";
+    player2Faction.value = "";
     ["p1-vp", "p1-cp", "p2-vp", "p2-cp"].forEach(id => {
     document.getElementById(id).textContent = "0";
     diceTray.innerHTML = "";

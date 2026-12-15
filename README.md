@@ -19,6 +19,7 @@
 - **Reset bitwy:** Przywrócenie całej planszy i liczników do stanu początkowego jednym 
     kliknięciem.
 - **RWD / Mobile:** Dopasowanie widoku pod ekrany smartfonów (RWD / Mobile First).
+-  **Nazwy graczy i frakcji:** Możliwość wpisania własnych nazw graczy oraz wyboru frakcji.
 
 
 
@@ -32,7 +33,6 @@
  ## Plany na przyszłość (RoadMap)
 
 - Zapisywanie aktualnego stanu bitwy w `localStorage` (odporność na odświeżenie strony).
-- Możliwość wpisania własnych nazw graczy oraz wyboru frakcji.
 
 
 # Warhammer 40k Battle Tracker
@@ -51,6 +51,7 @@ https://bartosz2701.github.io/warhammer-battle-tracker/
 - **Virtual D6 Dice Roller:** A quick dice roller featuring a toggleable `+1 to hit` modifier, an option to  select the number of dice to roll, and a display of the rolled dice. 
 - **Battle Reset:** Reset the entire board and all counters to their initial state with a single click.
 - **RWD / Mobile:** Optimize the layout for smartphones (RWD / Mobile-First design).
+- **Player and faction name:** Add the ability to enter custom player names and select factions.
 
 ## Technologies and Tools
 
@@ -62,4 +63,3 @@ https://bartosz2701.github.io/warhammer-battle-tracker/
 ## Future Plans (Roadmap)
 
 - Save the current battle state to `localStorage` (to persist data across page refreshes).
-- Add the ability to enter custom player names and select factions.

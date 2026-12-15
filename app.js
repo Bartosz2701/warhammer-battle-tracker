@@ -155,9 +155,9 @@ resetBtn.addEventListener("click", () => {
     player1Faction.value = "";
     player2Nick.value = "";
     player2Faction.value = "";
-    ["p1-vp", "p1-cp", "p2-vp", "p2-cp"].forEach(id => {
-    document.getElementById(id).textContent = "0";
     diceTray.innerHTML = "";
     diceSummary.textContent = "";
+    ["p1-vp", "p1-cp", "p2-vp", "p2-cp"].forEach(id => {
+    document.getElementById(id).textContent = "0";
 })
 });

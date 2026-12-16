@@ -1,6 +1,6 @@
  # Warhammer  40k Battle Tracker
 
-    Ta prosta stronka służy do prowadzenia prostej i przyjemnej gry w świecie warhammer.
+    Ta prosta stronka służy do prowadzenia prostej i przyjemnej gry w świecie Warhammer.
 
  ## Live Demo
 
@@ -19,7 +19,8 @@
 - **Reset bitwy:** Przywrócenie całej planszy i liczników do stanu początkowego jednym 
     kliknięciem.
 - **RWD / Mobile:** Dopasowanie widoku pod ekrany smartfonów (RWD / Mobile First).
--  **Nazwy graczy i frakcji:** Możliwość wpisania własnych nazw graczy oraz wyboru frakcji.
+- **Nazwy graczy i frakcji:** Możliwość wpisania własnych nazw graczy oraz wyboru frakcji.
+- **LoacalStorage:** Zapisywanie aktualnego stanu bitwy w `localStorage` (odporność na odświeżenie strony).
 
 
 
@@ -32,7 +33,10 @@
 
  ## Plany na przyszłość (RoadMap)
 
-- Zapisywanie aktualnego stanu bitwy w `localStorage` (odporność na odświeżenie strony).
+- **Lista jednostek na planszy i licznik żyć (Wounds):** Dodawanie jednostek, odejmowanie ran oraz usuwanie zniszczonych oddziałów.
+- **Zegar szachowy (Chess Clock):** Dwa niezależne stopery odmierzające czas gry każdego z graczy.
+- **Baza kart jednostek (JSON):** Wyszukiwarka statystyk jednostek i profili broni.
+- **Dziennik bitwy (Battle Log):** Automatyczna historia zdobytych punktów i wydarzeń w poszczególnych turach.
 
 
 # Warhammer 40k Battle Tracker
@@ -52,6 +56,7 @@ https://bartosz2701.github.io/warhammer-battle-tracker/
 - **Battle Reset:** Reset the entire board and all counters to their initial state with a single click.
 - **RWD / Mobile:** Optimize the layout for smartphones (RWD / Mobile-First design).
 - **Player and faction name:** Add the ability to enter custom player names and select factions.
+- **LocalStorage:** Save the current battle state to `localStorage` (to persist data across page refreshes).
 
 ## Technologies and Tools
 
@@ -62,4 +67,7 @@ https://bartosz2701.github.io/warhammer-battle-tracker/
 
 ## Future Plans (Roadmap)
 
-- Save the current battle state to `localStorage` (to persist data across page refreshes).
+- **Active Unit Roster & Wound Tracker:** Adding units to the board, tracking remaining wounds, and removing destroyed units.
+- **Chess Clock & Match Timer:** Dual player countdown timers for tournament-style play.
+- **Unit Datasheet Database (JSON):** Searchable unit stats and weapon profiles.
+- **Battle Log:** Automatic history tracking of scored points and key events per turn.

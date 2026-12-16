@@ -8,13 +8,18 @@
 </head>
 <body>
     <header class="header">
-        <span class="turn">Tura <strong id="turn-number">1</strong> / 5</span>
+        <div class="header-left">
+            <span class="turn">Tura <strong id="turn-number">1</strong> / 5</span>
+            <span class="saved" id="save-status">Zapisano &#10004;</span>
+        </div>
         <div class="phase-box">
             <button id="previous-phase-btn">&#8592;</button>
             <span class="movement-phase" id="phase-display">Faza Dowodzenia</span>
             <button id="next-phase-btn">&#8594;</button>
         </div>
-        <button class="battle-reset" id="reset-btn">Resetuj Bitwe</button>
+        <div class="resetBtn">
+            <button class="battle-reset" id="reset-btn">Resetuj Bitwe</button>
+        </div>
     </header>
     <main class="player-grid">
         <section class="player-card">

@@ -85,6 +85,7 @@ scoreBtns.forEach(btn => {
             return
         }
         counterEl.textContent = currentValue + change;
+        saveGame();
     })
 });
 
@@ -114,7 +115,8 @@ function nextPhaseBtn () {
 
     phaseDisplay.textContent = phases[currentPhase];
     turnNumber.textContent = currentTurn;
-    
+ 
+    saveGame();
 }
 
 nextPhase.addEventListener("click", nextPhaseBtn);
@@ -137,6 +139,8 @@ function previousPhaseBtn () {
 
     phaseDisplay.textContent = phases[currentPhase];
     turnNumber.textContent = currentTurn;
+
+    saveGame();
 }
 
 previousPhase.addEventListener("click", previousPhaseBtn);
@@ -144,6 +148,7 @@ previousPhase.addEventListener("click", previousPhaseBtn);
 // Reset Button
 
 resetBtn.addEventListener("click", () => {
+    localStorage.removeItem("battleTrack");
     currentTurn = 1;
     turnNumber.textContent = currentTurn;
     currentPhase = 0;
@@ -161,3 +166,61 @@ resetBtn.addEventListener("click", () => {
     document.getElementById(id).textContent = "0";
 })
 });
+
+// LOCAL STORAGE AND SAVE MESSAGE
+
+[player1Nick, player1Faction, player2Nick, player2Faction].forEach(input => {
+    input.addEventListener("input", saveGame)
+});
+
+const savedMsg = document.getElementById("save-status");
+
+function saveGame () {
+    const battleTrack = {
+        turn: currentTurn,
+        phase: currentPhase,
+        p1Nick: player1Nick.value,
+        p1Faction: player1Faction.value,
+        p2Nick: player2Nick.value,
+        p2Faction: player2Faction.value,
+        p1Vp: document.getElementById("p1-vp").textContent,
+        p1Cp: document.getElementById("p1-cp").textContent,
+        p2Vp: document.getElementById("p2-vp").textContent,
+        p2Cp: document.getElementById("p2-cp").textContent,
+    }
+
+    savedMsg.classList.add("visible");
+    setTimeout(() => {
+        savedMsg.classList.remove("visible");
+    }, 1500);
+    localStorage.setItem("battleTrack", JSON.stringify(battleTrack));
+}
+
+function loadGame () {
+    const raw = localStorage.getItem("battleTrack");
+
+    if(!raw) {return};
+
+    const state = JSON.parse(raw);
+
+    currentTurn = state.turn;
+    currentPhase = state.phase;
+    turnNumber.textContent = currentTurn;
+    phaseDisplay.textContent = phases[currentPhase];
+
+    player1Nick.value = state.p1Nick;
+    player1Faction.value = state.p1Faction;
+    player2Nick.value = state.p2Nick;
+    player2Faction.value = state.p2Faction;
+
+    document.getElementById("p1-vp").textContent = state.p1Vp;
+    document.getElementById("p1-cp").textContent = state.p1Cp;
+    document.getElementById("p2-vp").textContent = state.p2Vp;
+    document.getElementById("p2-cp").textContent = state.p2Cp;
+}
+
+loadGame();
+
+
+
+

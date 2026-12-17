@@ -35,6 +35,23 @@
                 <span><strong id="p1-cp">0</strong> Punkty Dowodzenia (CP)</span>
                 <button class="score-btn" data-target="p1-cp" data-change="1">+</button>
             </div>
+            <form id="p1-units-form" class="unit-form">
+                <input type="text" placeholder="Jednostka" id="p1-unit-name" name="unit" required>
+                <input type="number" placeholder="Rany" min="1" id="p1-unit-wounds" name="wound" required>
+                <input type="number" placeholder="Punkty" min="1" id="p1-unit-points" name="points" required>
+                <button type="submit">Dodaj</button>
+            </form>
+            <ul class="units-list" id="p1-units-list">
+                <li><span><strong>Boyz</strong> (145pkt)</span> 
+                    <div class="unit-hp-controls">
+                        <button>-</button>
+                            <span><strong>10</strong>/10</span>
+                        <button>+</button> 
+                    </div>
+                        <button class="delete-unit-btn">🗑️</button>
+                </li>
+            </ul>
+            
         </section>
         <section class="player-card">
             <input class="player-blue player-input player-nick" id="player2-nick" placeholder="Gracz...">
@@ -49,6 +66,22 @@
                 <span><strong id="p2-cp">0</strong> Punkty Dowodzenia (CP)</span>
                 <button class="score-btn" data-target="p2-cp" data-change="1">+</button>
             </div>
+            <form id="p2-units-form" class="unit-form">
+                <input type="text" placeholder="Jednostka" id="p2-unit-name" name="unit" required>
+                <input type="number" placeholder="Rany" min="1" id="p2-unit-wounds" name="wound" required>
+                <input type="number" placeholder="Punkty" min="1" id="p2-unit-points" name="points" required>
+                <button type="submit">Dodaj</button>
+            </form>
+            <ul class="units-list" id="p2-units-list">
+                <li><span><strong>Boyz</strong> (145pkt)</span> 
+                    <div class="unit-hp-controls">
+                        <button>-</button>
+                            <span><strong>10</strong>/10</span>
+                        <button>+</button> 
+                    </div>
+                        <button class="delete-unit-btn">🗑️</button>
+                </li>
+            </ul>
         </section>
     </main>
 

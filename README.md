@@ -1,6 +1,6 @@
  # Warhammer  40k Battle Tracker
 
-    Ta prosta stronka służy do prowadzenia prostej i przyjemnej gry w świecie Warhammer.
+    Ta prosta stronka służy do prowadzenia i przyjemnej gry w świecie Warhammer.
 
  ## Live Demo
 
@@ -29,6 +29,7 @@
 - **HTML5** (semantyczna struktura, atrybuty `data-*`)
 - **CSS3** (CSS Grid, Flexbox, Dark Mode UI)
 - **JavaScript (Vanilla JS)** (manipulacja DOM, obsługa zdarzeń)
+- **Web Crypto API** (losowanie kostek (crypto.getRandomValues))
 - **Visual Studio Code** & **Git / GitHub**
 
  ## Plany na przyszłość (RoadMap)

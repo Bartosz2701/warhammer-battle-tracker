@@ -12,13 +12,26 @@ const player2Faction = document.getElementById("player2-faction");
 
 // Roll Dice
 
+function secureRollDice(sides = 6) {
+    const array = new Uint32Array(1);
+    const maxValid = Math.floor(0xFFFFFFFF / sides) * sides;
+    let randomValue;
+
+    do {
+        crypto.getRandomValues(array);
+        randomValue = array[0];
+    } while (randomValue >= maxValid);
+
+    return (randomValue % sides) + 1;
+}
+
 function rollDice () {
     diceTray.innerHTML = "";
     let results = [];
     const count = Number(diceCountInput.value);
 
     for (let i = 0; i < count; i++) {
-        let roll = Math.floor(Math.random() * 6) + 1;
+        let roll = secureRollDice(6);
        if(isPlusOneActive && roll > 1 && roll < 6) {
         roll++;
        }
@@ -220,6 +233,8 @@ function loadGame () {
 }
 
 loadGame();
+
+
 
 
 

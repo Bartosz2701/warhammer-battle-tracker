@@ -64,6 +64,7 @@ https://bartosz2701.github.io/warhammer-battle-tracker/
 - **HTML5** (semantic structure, `data-*` attributes)
 - **CSS3** (CSS Grid, Flexbox, Dark Mode UI)
 - **JavaScript (Vanilla JS)** (DOM manipulation, event handling)
+- **Web Crypto API** (crypto.getRandomValues)
 - **Visual Studio Code** & **Git / GitHub**
 
 ## Future Plans (Roadmap)

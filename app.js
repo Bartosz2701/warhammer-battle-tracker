@@ -175,10 +175,175 @@ resetBtn.addEventListener("click", () => {
     player2Faction.value = "";
     diceTray.innerHTML = "";
     diceSummary.textContent = "";
+    p1Units =[];
+    p2Units =[];
+    renderP1Units();
+    renderP2Units();
     ["p1-vp", "p1-cp", "p2-vp", "p2-cp"].forEach(id => {
     document.getElementById(id).textContent = "0";
 })
 });
+
+// PLAYER 1 UNITS LIST
+
+const p1UnitName = document.getElementById("p1-unit-name");
+const p1UnitWounds = document.getElementById("p1-unit-wounds");
+const p1UnitPoints = document.getElementById("p1-unit-points");
+const p1UnitsList = document.getElementById("p1-units-list");
+
+let p1Units = [];
+
+document.getElementById("p1-units-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const unitName = p1UnitName.value;
+    const unitWounds = Number(p1UnitWounds.value);
+    const unitPoints = Number(p1UnitPoints.value)
+
+    const unit = {
+        id: Date.now(),
+        name: unitName,
+        currentWounds: unitWounds,
+        maxWounds: unitWounds, 
+        points: unitPoints
+    }
+
+    p1Units.push(unit);
+
+    p1UnitName.value = "";
+    p1UnitWounds.value = "";
+    p1UnitPoints.value = "";
+
+    renderP1Units();
+    saveGame();
+});
+
+function renderP1Units () {
+    p1UnitsList.innerHTML = "";
+
+    p1Units.forEach(unit => {
+        const li = document.createElement("li");
+        if (unit.currentWounds === 0) {
+            li.classList.add("destroyed");
+        }
+
+        li.innerHTML = `
+        <span><strong>${unit.name}</strong> (${unit.points})</span> 
+        <div class="unit-hp-controls">
+        <button class="hp-minus" data-id="${unit.id}">-</button>
+        <span><strong>${unit.currentWounds}</strong>/${unit.maxWounds}</span>
+        <button class="hp-plus" data-id="${unit.id}">+</button> 
+        </div>
+        <button class="delete-unit-btn" data-id="${unit.id}">🗑️</button>
+        `
+        p1UnitsList.appendChild(li);
+    });
+}
+
+p1UnitsList.addEventListener("click", (event) => {
+    const clicked = event.target.closest("button");
+    if (!clicked) return;
+
+    const id = Number(clicked.dataset.id);
+    if (clicked.classList.contains("hp-minus")) {
+        const unit = p1Units.find(u => u.id === id)
+        if (unit.currentWounds > 0) {
+            unit.currentWounds--;
+        } 
+    } else if (clicked.classList.contains("hp-plus")) {
+        const unit = p1Units.find(u => u.id === id)
+        if (unit.currentWounds < unit.maxWounds) {
+            unit.currentWounds++;
+        }
+    } else if (clicked.classList.contains("delete-unit-btn")) {
+        if(confirm("Usunąć jednostkę?")) {
+            p1Units = p1Units.filter(u => u.id !== id)
+        }
+    }
+    renderP1Units();
+    saveGame();
+});
+
+// PLAYER 2 UNITS LIST
+
+const p2UnitName = document.getElementById("p2-unit-name");
+const p2UnitWounds = document.getElementById("p2-unit-wounds");
+const p2UnitPoints = document.getElementById("p2-unit-points");
+const p2UnitsList = document.getElementById("p2-units-list");
+
+let p2Units = [];
+
+document.getElementById("p2-units-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const unitName = p2UnitName.value;
+    const unitWounds = Number(p2UnitWounds.value);
+    const unitPoints = Number(p2UnitPoints.value)
+
+    const unit = {
+        id: Date.now(),
+        name: unitName,
+        currentWounds: unitWounds,
+        maxWounds: unitWounds, 
+        points: unitPoints
+    }
+
+    p2Units.push(unit);
+
+    p2UnitName.value = "";
+    p2UnitWounds.value = "";
+    p2UnitPoints.value = "";
+
+    renderP2Units();
+    saveGame();
+});
+
+function renderP2Units () {
+    p2UnitsList.innerHTML = "";
+
+    p2Units.forEach(unit => {
+        const li = document.createElement("li");
+        if (unit.currentWounds === 0) {
+            li.classList.add("destroyed");
+        }
+
+        li.innerHTML = `
+        <span><strong>${unit.name}</strong> (${unit.points})</span> 
+        <div class="unit-hp-controls">
+        <button class="hp-minus" data-id="${unit.id}">-</button>
+        <span><strong>${unit.currentWounds}</strong>/${unit.maxWounds}</span>
+        <button class="hp-plus" data-id="${unit.id}">+</button> 
+        </div>
+        <button class="delete-unit-btn" data-id="${unit.id}">🗑️</button>
+        `
+        p2UnitsList.appendChild(li);
+    });
+}
+
+p2UnitsList.addEventListener("click", (event) => {
+    const clicked = event.target.closest("button");
+    if (!clicked) return;
+
+    const id = Number(clicked.dataset.id);
+    if (clicked.classList.contains("hp-minus")) {
+        const unit = p2Units.find(u => u.id === id)
+        if (unit.currentWounds > 0) {
+            unit.currentWounds--;
+        } 
+    } else if (clicked.classList.contains("hp-plus")) {
+        const unit = p2Units.find(u => u.id === id)
+        if (unit.currentWounds < unit.maxWounds) {
+            unit.currentWounds++;
+        }
+    } else if (clicked.classList.contains("delete-unit-btn")) {
+        if(confirm("Usunąć jednostkę?")) {
+            p2Units = p2Units.filter(u => u.id !== id)
+        }
+    }
+    renderP2Units();
+    saveGame();
+});
+
 
 // LOCAL STORAGE AND SAVE MESSAGE
 
@@ -200,6 +365,8 @@ function saveGame () {
         p1Cp: document.getElementById("p1-cp").textContent,
         p2Vp: document.getElementById("p2-vp").textContent,
         p2Cp: document.getElementById("p2-cp").textContent,
+        p1Units: p1Units,
+        p2Units: p2Units
     }
 
     savedMsg.classList.add("visible");
@@ -225,17 +392,16 @@ function loadGame () {
     player1Faction.value = state.p1Faction;
     player2Nick.value = state.p2Nick;
     player2Faction.value = state.p2Faction;
+    p1Units = state.p1Units || [];
+    p2Units = state.p2Units || [];
 
     document.getElementById("p1-vp").textContent = state.p1Vp;
     document.getElementById("p1-cp").textContent = state.p1Cp;
     document.getElementById("p2-vp").textContent = state.p2Vp;
     document.getElementById("p2-cp").textContent = state.p2Cp;
+
+    renderP1Units();
+    renderP2Units();
 }
 
 loadGame();
-
-
-
-
-
-

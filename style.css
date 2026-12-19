@@ -153,6 +153,12 @@ flex: 1;
 min-width: 120px;
 }
 
+.army-summary {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
 .units-list {
     list-style: none;
     padding: 0;

@@ -191,15 +191,19 @@ const p1UnitWounds = document.getElementById("p1-unit-wounds");
 const p1UnitPoints = document.getElementById("p1-unit-points");
 const p1UnitsList = document.getElementById("p1-units-list");
 
+const p1ArmyPoints = document.getElementById("p1-army-points");
+const p1AlivePoints = document.getElementById("p1-alive-points");
+
+
 let p1Units = [];
 
 document.getElementById("p1-units-form").addEventListener("submit", (event) => {
     event.preventDefault();
-
+    
     const unitName = p1UnitName.value;
     const unitWounds = Number(p1UnitWounds.value);
     const unitPoints = Number(p1UnitPoints.value)
-
+    
     const unit = {
         id: Date.now(),
         name: unitName,
@@ -207,13 +211,13 @@ document.getElementById("p1-units-form").addEventListener("submit", (event) => {
         maxWounds: unitWounds, 
         points: unitPoints
     }
-
+    
     p1Units.push(unit);
-
+    
     p1UnitName.value = "";
     p1UnitWounds.value = "";
     p1UnitPoints.value = "";
-
+    
     renderP1Units();
     saveGame();
 });
@@ -221,12 +225,20 @@ document.getElementById("p1-units-form").addEventListener("submit", (event) => {
 function renderP1Units () {
     p1UnitsList.innerHTML = "";
 
+    let armySummary = 0;
+    let armyAlive = 0;
+    
     p1Units.forEach(unit => {
         const li = document.createElement("li");
         if (unit.currentWounds === 0) {
             li.classList.add("destroyed");
         }
 
+        armySummary += unit.points;
+        if(unit.currentWounds > 0) {
+            armyAlive += unit.points;    
+        }
+        
         li.innerHTML = `
         <span><strong>${unit.name}</strong> (${unit.points})</span> 
         <div class="unit-hp-controls">
@@ -235,15 +247,17 @@ function renderP1Units () {
         <button class="hp-plus" data-id="${unit.id}">+</button> 
         </div>
         <button class="delete-unit-btn" data-id="${unit.id}">🗑️</button>
-        `
+        `;
         p1UnitsList.appendChild(li);
     });
+    p1ArmyPoints.textContent = armySummary;
+    p1AlivePoints.textContent = armyAlive;
 }
 
 p1UnitsList.addEventListener("click", (event) => {
     const clicked = event.target.closest("button");
     if (!clicked) return;
-
+    
     const id = Number(clicked.dataset.id);
     if (clicked.classList.contains("hp-minus")) {
         const unit = p1Units.find(u => u.id === id)
@@ -270,6 +284,9 @@ const p2UnitName = document.getElementById("p2-unit-name");
 const p2UnitWounds = document.getElementById("p2-unit-wounds");
 const p2UnitPoints = document.getElementById("p2-unit-points");
 const p2UnitsList = document.getElementById("p2-units-list");
+
+const p2ArmyPoints = document.getElementById("p2-army-points");
+const p2AlivePoints = document.getElementById("p2-alive-points");
 
 let p2Units = [];
 
@@ -301,10 +318,18 @@ document.getElementById("p2-units-form").addEventListener("submit", (event) => {
 function renderP2Units () {
     p2UnitsList.innerHTML = "";
 
+    let armySummary = 0;
+    let armyAlive = 0;
+
     p2Units.forEach(unit => {
         const li = document.createElement("li");
         if (unit.currentWounds === 0) {
             li.classList.add("destroyed");
+        }
+
+        armySummary += unit.points;
+        if(unit.currentWounds > 0) {
+            armyAlive += unit.points;    
         }
 
         li.innerHTML = `
@@ -318,6 +343,8 @@ function renderP2Units () {
         `
         p2UnitsList.appendChild(li);
     });
+    p2ArmyPoints.textContent = armySummary;
+    p2AlivePoints.textContent = armyAlive;
 }
 
 p2UnitsList.addEventListener("click", (event) => {

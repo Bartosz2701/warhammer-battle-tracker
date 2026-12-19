@@ -134,6 +134,32 @@ button.active {
     border-bottom-color: #F59E0B;
 }
 
+.chess-clock {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0F172A;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 12px 0;
+    border: solid 2px transparent;
+}
+
+.clock-time {
+    font-size: 28px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    font-family: 'Orbitron', monospace;
+}
+
+.chess-clock.active {
+    border-color: #22C55E;
+}
+
+.chess-clock.time-up {
+    border-color: #EF4444;
+}
+
 .score-row span {
     font-size: 20px;
     font-weight: bold;

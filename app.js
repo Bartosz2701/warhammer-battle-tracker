@@ -179,6 +179,11 @@ resetBtn.addEventListener("click", () => {
     p2Units =[];
     renderP1Units();
     renderP2Units();
+    clearInterval(clockInterval);
+    activeClock = null;
+    p1TimeLeft = 5400;
+    p2TimeLeft = 5400;
+    updateClockDisplay();
     ["p1-vp", "p1-cp", "p2-vp", "p2-cp"].forEach(id => {
     document.getElementById(id).textContent = "0";
 })
@@ -382,6 +387,8 @@ const savedMsg = document.getElementById("save-status");
 
 function saveGame () {
     const battleTrack = {
+        p1Time: p1TimeLeft,
+        p2Time: p2TimeLeft,
         turn: currentTurn,
         phase: currentPhase,
         p1Nick: player1Nick.value,
@@ -415,6 +422,10 @@ function loadGame () {
     turnNumber.textContent = currentTurn;
     phaseDisplay.textContent = phases[currentPhase];
 
+    p1TimeLeft = state.p1Time ?? 5400;
+    p2TimeLeft = state.p2Time ?? 5400;
+    updateClockDisplay();
+
     player1Nick.value = state.p1Nick;
     player1Faction.value = state.p1Faction;
     player2Nick.value = state.p2Nick;
@@ -430,5 +441,81 @@ function loadGame () {
     renderP1Units();
     renderP2Units();
 }
+
+
+// CLOCK (CHESS STYLE)
+
+let p1TimeLeft = 5400;
+let p2TimeLeft = 5400;
+
+let activeClock = null;
+let clockInterval = null;
+
+function formatTime (seconds) {
+    let clockMinutes = Math.floor(seconds / 60);
+    let clockSeconds = seconds % 60;
+
+    let stringMinutes = String(clockMinutes);
+    let stringSeconds = String(clockSeconds).padStart(2, "0");
+
+    return `${stringMinutes}:${stringSeconds}`
+}
+
+function updateClockDisplay () {
+    const p1Time = document.getElementById("p1-time");
+    const p2Time = document.getElementById("p2-time");
+    const p1Clock = document.getElementById("p1-clock");
+    const p2Clock = document.getElementById("p2-clock");
+
+    p1Time.textContent = formatTime(p1TimeLeft);
+    p2Time.textContent = formatTime(p2TimeLeft);
+
+    p1Clock.classList.toggle("active", activeClock === "p1");
+    p2Clock.classList.toggle("active", activeClock === "p2"); 
+    
+    p1Clock.classList.toggle("time-up", p1TimeLeft === 0);
+    p2Clock.classList.toggle("time-up", p2TimeLeft === 0);
+}
+
+const clockStartBtn = document.querySelectorAll(".clock-start-btn");
+
+clockStartBtn.forEach(btn => {
+    btn.addEventListener("click", () => {
+        activeClock = btn.dataset.player;
+        clearInterval(clockInterval);
+        updateClockDisplay();
+        saveGame();
+
+        clockInterval = setInterval(() => {
+            if(activeClock === "p1") {
+                p1TimeLeft--;
+                if(p1TimeLeft === 0) {
+                    clearInterval(clockInterval);
+                }
+            } else if (activeClock === "p2") {
+                p2TimeLeft--;
+                if(p2TimeLeft === 0) {
+                    clearInterval(clockInterval);
+                }
+            }
+            updateClockDisplay();
+            
+        }, 1000);
+    })
+});
+
+const clockPauseBtn = document.querySelectorAll(".clock-pause-btn");
+
+clockPauseBtn.forEach(btn => {
+        btn.addEventListener("click", () => {
+        clearInterval(clockInterval);
+        activeClock = null;
+        updateClockDisplay();
+        saveGame();
+    });
+});
+    
+
+
 
 loadGame();

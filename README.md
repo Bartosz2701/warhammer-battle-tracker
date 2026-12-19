@@ -23,7 +23,7 @@
 - **LoacalStorage:** Zapisywanie aktualnego stanu bitwy w `localStorage` (odporność na odświeżenie strony).
 - **Lista jednostek na planszy i licznik żyć (Wounds):** Dodawanie jednostek, odejmowanie ran oraz usuwanie zniszczonych oddziałów.
 - **Licznik punktów armii na żywo:** Automatyczne zliczanie łącznej wartości wystawionej armii oraz punktów żywych oddziałów w czasie rzeczywistym dla obu graczy.
-
+- **Zegar szachowy (Chess Clock):** Dwa niezależne stopery odmierzające czas gry każdego z graczy.
 
 
  ## Technologie i narzędzia
@@ -34,11 +34,11 @@
 - **Web Crypto API** (losowanie kostek (crypto.getRandomValues))
 - **Visual Studio Code** & **Git / GitHub**
 
+
  ## Plany na przyszłość (RoadMap)
 
-- **Zegar szachowy (Chess Clock):** Dwa niezależne stopery odmierzające czas gry każdego z graczy.
-- **Baza kart jednostek (JSON):** Wyszukiwarka statystyk jednostek i profili broni.
 - **Dziennik bitwy (Battle Log):** Automatyczna historia zdobytych punktów i wydarzeń w poszczególnych turach.
+- **Baza kart jednostek (JSON):** Wyszukiwarka statystyk jednostek i profili broni.
 
 
 # Warhammer 40k Battle Tracker
@@ -61,6 +61,8 @@ https://bartosz2701.github.io/warhammer-battle-tracker/
 - **LocalStorage:** Save the current battle state to `localStorage` (to persist data across page refreshes).
 - **Active Unit Roster & Wound Tracker:** Adding units to the board, tracking remaining wounds, and removing destroyed units.
 - **Live Army Points Counter:** Automatically calculates total deployed army points and surviving points in real time for both players.
+- **Chess Clock & Match Timer:** Dual player countdown timers for tournament-style play.
+
 
 ## Technologies and Tools
 
@@ -70,8 +72,8 @@ https://bartosz2701.github.io/warhammer-battle-tracker/
 - **Web Crypto API** (crypto.getRandomValues)
 - **Visual Studio Code** & **Git / GitHub**
 
+
 ## Future Plans (Roadmap)
 
-- **Chess Clock & Match Timer:** Dual player countdown timers for tournament-style play.
-- **Unit Datasheet Database (JSON):** Searchable unit stats and weapon profiles.
 - **Battle Log:** Automatic history tracking of scored points and key events per turn.
+- **Unit Datasheet Database (JSON):** Searchable unit stats and weapon profiles.

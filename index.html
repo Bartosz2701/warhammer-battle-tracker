@@ -22,9 +22,14 @@
         </div>
     </header>
     <main class="player-grid">
+
+        <!-- PLAYER 1 CARD -->
         <section class="player-card">
             <input class="player-green player-input player-nick" id="player1-nick" placeholder="Gracz...">
             <input class="player-green player-input player-faction" id="player1-faction" placeholder="Frakcja...">
+
+            <div class="chess-clock" id="p1-clock"><span class="clock-time" id="p1-time">90:00</span><button class="clock-start-btn" data-player="p1">START</button><button class="clock-pause-btn">PAUZA</button></div>
+
             <div class="score-row">
                 <button class="score-btn" data-target="p1-vp" data-change="-1">-</button>
                 <span><strong id="p1-vp">0</strong> Punkty Zwyciestwa (VP)</span>
@@ -45,9 +50,14 @@
             <ul class="units-list" id="p1-units-list"></ul>
             
         </section>
+
+        <!-- PLAYER 2 CARD -->
         <section class="player-card">
             <input class="player-blue player-input player-nick" id="player2-nick" placeholder="Gracz...">
             <input class="player-blue player-input player-faction" id="player2-faction" placeholder="Frakcja...">
+
+            <div class="chess-clock" id="p2-clock"><span class="clock-time" id="p2-time">90:00</span><button class="clock-start-btn" data-player="p2">START</button><button class="clock-pause-btn">PAUZA</button></div>
+
             <div class="score-row">
                 <button class="score-btn" data-target="p2-vp" data-change="-1">-</button>
                 <span><strong id="p2-vp">0</strong> Punkty Zwyciestwa (VP)</span>

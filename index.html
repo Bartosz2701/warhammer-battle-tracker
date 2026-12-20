@@ -18,7 +18,7 @@
             <button id="next-phase-btn">&#8594;</button>
         </div>
         <div class="resetBtn">
-            <button class="battle-reset" id="reset-btn">Resetuj Bitwę</button>
+            <button class="battle-reset" id="reset-btn">Resetuj Bitwę</button><button id="finish-battle-btn">Zakończ Bitwę</button>
         </div>
     </header>
     <main class="player-grid">
@@ -102,6 +102,13 @@
         </div>
         <ul class="battle-log-list" id="battle-log-list"></ul>
     </section>
+    <div id="battle-summary-modal" class="modal hidden">
+    <div class="modal-card">
+        <h2>Raport Końcowy Bitwy</h2>
+        <div id="summary-content"></div>
+        <button id="close-summary-btn">Zamknij</button>
+    </div>
+</div>
 
     <script src="app.js"></script>
 

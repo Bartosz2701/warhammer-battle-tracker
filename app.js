@@ -548,7 +548,7 @@ function renderBattleLog () {
 }
 
 function addLogEntry (message) {
-    let entry = `${currentTurn}--${phases[currentPhase]}--${message}`;
+    let entry = `${currentTurn} -- ${phases[currentPhase]} -- ${message}`;
 
     battleLog.unshift(entry);
 
@@ -561,5 +561,49 @@ clearLogBtn.addEventListener("click", () => {
     renderBattleLog();
     saveGame();
 });
+
+
+// FINISH BATTLE
+
+const finishBattle = document.getElementById("finish-battle-btn");
+const battleSummaryModal = document.getElementById("battle-summary-modal");
+const summaryContent = document.getElementById("summary-content");
+const closeSummaryBtn = document.getElementById("close-summary-btn");
+
+finishBattle.addEventListener("click", () => {
+    const p1Nick = player1Nick.value || "Gracz 1";
+    const p2Nick = player2Nick.value || "Gracz 2";
+    const player1VP = Number(document.getElementById("p1-vp").textContent);
+    const player2VP = Number(document.getElementById("p2-vp").textContent);
+    const p1ArmyLeft = p1AlivePoints.textContent;
+    const p2ArmyLeft = p2AlivePoints.textContent;
+
+    clearInterval(clockInterval);
+    activeClock = null;
+    updateClockDisplay();
+
+    let winnerText = "";
+    if (player1VP > player2VP) {
+        winnerText = `🏆 Zwycięzca: ${p1Nick}!`;
+    } else if (player2VP > player1VP) {
+        winnerText = `🏆 Zwycięzca: ${p2Nick}!`;
+    } else {
+        winnerText = "🤝 Remis!";
+    }
+
+    summaryContent.innerHTML = `<h3>${winnerText}</h3> 
+                            <p>${p1Nick}: ${player1VP} VP</p> 
+                            <p>Pozostała armia: ${p1ArmyLeft}</p>
+                            <p>${p2Nick}: ${player2VP} VP</p> 
+                            <p>Pozostała armia: ${p2ArmyLeft}</p>`;
+
+    battleSummaryModal.classList.remove("hidden");
+
+});
+
+closeSummaryBtn.addEventListener("click", () => {
+    battleSummaryModal.classList.add("hidden");
+});
+
 
 loadGame();

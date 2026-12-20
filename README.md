@@ -25,7 +25,7 @@
 - **Licznik punktów armii na żywo:** Automatyczne zliczanie łącznej wartości wystawionej armii oraz punktów żywych oddziałów w czasie rzeczywistym dla obu graczy.
 - **Zegar szachowy (Chess Clock):** Dwa niezależne stopery odmierzające czas gry każdego z graczy.
 - **Dziennik bitwy (Battle Log):** Automatyczna historia zdobytych punktów i wydarzeń w poszczególnych turach.
-
+- **Raport Końcowy Bitwy (Battle Summary Modal):** Przycisk zakończenia meczu zatrzymujący zegary szachowe, automatycznie wyłaniający zwycięzcę (lub remis) na podstawie punktów VP oraz podsumowujący ocalałe punkty armii obu graczy.
 
  ## Technologie i narzędzia
 
@@ -40,6 +40,25 @@
 
 - **Baza kart jednostek (JSON):** Wyszukiwarka statystyk jednostek i profili broni.
 
+## Flow chart
+
+flowchart TD
+    Start([START: Otwarcie strony]) --> Load[Pobierz dane z localStorage]
+    Load --> CheckData{Czy istnieją zapisane dane?}
+    CheckData -- TAK --> Restore[Odtwórz stan: tury, punkty, jednostki, czas, log]
+    CheckData -- NIE --> Default[Ustaw wartości startowe: Tura 1, VP=0, Czas=90:00]
+    Restore --> Render[Wyrenderuj widok na ekranie]
+    Default --> Render
+    Render --> Wait([Oczekiwanie na akcję gracza])
+    Wait --> Action1[Zmiana VP / CP]
+    Wait --> Action2[Obrażenia jednostki]
+    Wait --> Action3[Rzut kośćmi]
+    Action1 --> CheckZero{Wynik >= 0?}
+    CheckZero -- TAK --> Save[Zaktualizuj DOM + zapisz w localStorage]
+    Action2 --> CheckDead{Rany === 0?}
+    CheckDead -- TAK --> Cross[Przekreśl + wpis do Dziennika] --> Save
+    CheckDead -- NIE --> Save
+    Action3 --> Crypto[Losowanie Web Crypto API] --> Save
 
 # Warhammer 40k Battle Tracker
 
@@ -63,6 +82,7 @@ https://bartosz2701.github.io/warhammer-battle-tracker/
 - **Live Army Points Counter:** Automatically calculates total deployed army points and surviving points in real time for both players.
 - **Chess Clock & Match Timer:** Dual player countdown timers for tournament-style play.
 - **Battle Log:** Automatic history tracking of scored points and key events per turn.
+-**Battle Summary Modal:** Finish-match modal that stops active chess clocks, automatically determines the winner (or draw) based on VP scores, and displays surviving army points for both players.
 
 
 ## Technologies and Tools
@@ -77,3 +97,23 @@ https://bartosz2701.github.io/warhammer-battle-tracker/
 ## Future Plans (Roadmap)
 
 - **Unit Datasheet Database (JSON):** Searchable unit stats and weapon profiles.
+
+## Flow Chart
+
+flowchart TD
+    Start([START: Page Load]) --> Load[Read data from localStorage]
+    Load --> CheckData{Saved state exists?}
+    CheckData -- YES --> Restore[Restore state: turn, scores, units, clock, log]
+    CheckData -- NO --> Default[Set defaults: Turn 1, VP=0, Clock=90:00]
+    Restore --> Render[Render UI on screen]
+    Default --> Render
+    Render --> Wait([Wait for user action])
+    Wait --> Action1[VP / CP Change]
+    Wait --> Action2[Unit Damage]
+    Wait --> Action3[Dice Roll]
+    Action1 --> CheckZero{Score >= 0?}
+    CheckZero -- YES --> Save[Update DOM + save to localStorage]
+    Action2 --> CheckDead{Wounds === 0?}
+    CheckDead -- YES --> Cross[Cross out + add Battle Log entry] --> Save
+    CheckDead -- NO --> Save
+    Action3 --> Crypto[Web Crypto API roll] --> Save

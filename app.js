@@ -10,7 +10,7 @@ const player2Nick = document.getElementById("player2-nick");
 const player2Faction = document.getElementById("player2-faction");
 
 
-// Roll Dice
+// ROLL DICE
 
 function secureRollDice(sides = 6) {
     const array = new Uint32Array(1);
@@ -73,7 +73,7 @@ function rollDice () {
 
 rollBtn.addEventListener("click", rollDice);
 
-// Modifier button
+// MODIFER BUTTON
 
 const modifierBtn = document.getElementById("hit-modifier-btn");
 let isPlusOneActive = false;
@@ -83,7 +83,7 @@ modifierBtn.addEventListener("click", () => {
     modifierBtn.classList.toggle("active");
 });
 
-// Points Change
+// POINTS CHANGE
 
 const scoreBtns = document.querySelectorAll(".score-btn");
 
@@ -98,17 +98,18 @@ scoreBtns.forEach(btn => {
             return
         }
         counterEl.textContent = currentValue + change;
-        saveGame();
+       addLogEntry(`Zmiana punktów (${targetId}: ${change > 0 ? "+" : ""}${change})`);
     })
 });
 
-// Phase Counter
+// PHASE COUNTER
 
 const phases =["Faza Dowodzenia", "Faza Ruchu", "Faza Strzelania", "Faza Szarży", "Faza Walki"];
 let currentPhase = 0;
 let currentTurn = 1;
 
-// Next Phase Button
+// NEXT PHASE BUTTON
+
 const nextPhase = document.getElementById("next-phase-btn");
 const phaseDisplay = document.getElementById("phase-display");
 const turnNumber = document.getElementById("turn-number");
@@ -129,12 +130,12 @@ function nextPhaseBtn () {
     phaseDisplay.textContent = phases[currentPhase];
     turnNumber.textContent = currentTurn;
  
-    saveGame();
+    addLogEntry("Zmiana fazy bitwy");
 }
 
 nextPhase.addEventListener("click", nextPhaseBtn);
 
-// Prevoius Phase Button
+// PREVIOUS PHASE BUTTON
 
 const previousPhase = document.getElementById("previous-phase-btn");
 
@@ -153,12 +154,12 @@ function previousPhaseBtn () {
     phaseDisplay.textContent = phases[currentPhase];
     turnNumber.textContent = currentTurn;
 
-    saveGame();
+    addLogEntry("Zmiana fazy bitwy");
 }
 
 previousPhase.addEventListener("click", previousPhaseBtn);
 
-// Reset Button
+// RESET BUTTON
 
 resetBtn.addEventListener("click", () => {
     localStorage.removeItem("battleTrack");
@@ -175,8 +176,10 @@ resetBtn.addEventListener("click", () => {
     player2Faction.value = "";
     diceTray.innerHTML = "";
     diceSummary.textContent = "";
-    p1Units =[];
-    p2Units =[];
+    p1Units = [];
+    p2Units = [];
+    battleLog = [];
+    renderBattleLog();
     renderP1Units();
     renderP2Units();
     clearInterval(clockInterval);
@@ -224,7 +227,7 @@ document.getElementById("p1-units-form").addEventListener("submit", (event) => {
     p1UnitPoints.value = "";
     
     renderP1Units();
-    saveGame();
+    addLogEntry(`Gracz 1 dodał jednostkę: ${unitName}`);
 });
 
 function renderP1Units () {
@@ -268,6 +271,9 @@ p1UnitsList.addEventListener("click", (event) => {
         const unit = p1Units.find(u => u.id === id)
         if (unit.currentWounds > 0) {
             unit.currentWounds--;
+            if (unit.currentWounds === 0) {
+                addLogEntry(`Jednostka gracza 1 została zniszczona: ${unit.name}`)
+            }
         } 
     } else if (clicked.classList.contains("hp-plus")) {
         const unit = p1Units.find(u => u.id === id)
@@ -317,7 +323,7 @@ document.getElementById("p2-units-form").addEventListener("submit", (event) => {
     p2UnitPoints.value = "";
 
     renderP2Units();
-    saveGame();
+    addLogEntry(`Gracz 2 dodał jednostkę: ${unitName}`);
 });
 
 function renderP2Units () {
@@ -361,6 +367,9 @@ p2UnitsList.addEventListener("click", (event) => {
         const unit = p2Units.find(u => u.id === id)
         if (unit.currentWounds > 0) {
             unit.currentWounds--;
+            if (unit.currentWounds === 0) {
+                addLogEntry(`Jednostka gracza 2 została zniszczona: ${unit.name}`)
+            }
         } 
     } else if (clicked.classList.contains("hp-plus")) {
         const unit = p2Units.find(u => u.id === id)
@@ -400,7 +409,8 @@ function saveGame () {
         p2Vp: document.getElementById("p2-vp").textContent,
         p2Cp: document.getElementById("p2-cp").textContent,
         p1Units: p1Units,
-        p2Units: p2Units
+        p2Units: p2Units,
+        battlelog: battleLog
     }
 
     savedMsg.classList.add("visible");
@@ -438,6 +448,9 @@ function loadGame () {
     document.getElementById("p2-vp").textContent = state.p2Vp;
     document.getElementById("p2-cp").textContent = state.p2Cp;
 
+    battleLog = state.battlelog || [];
+
+    renderBattleLog();
     renderP1Units();
     renderP2Units();
 }
@@ -516,6 +529,37 @@ clockPauseBtn.forEach(btn => {
 });
     
 
+// BATTLE LOG
 
+const battleLogList = document.getElementById("battle-log-list");
+const clearLogBtn = document.getElementById("clear-log-btn");
+
+let battleLog = [];
+
+function renderBattleLog () {
+   battleLogList.innerHTML = "";
+
+    battleLog.forEach(element => {
+        const li = document.createElement("li");
+        li.textContent = element;
+        battleLogList.appendChild(li);
+        });
+    
+}
+
+function addLogEntry (message) {
+    let entry = `${currentTurn}--${phases[currentPhase]}--${message}`;
+
+    battleLog.unshift(entry);
+
+    renderBattleLog();
+    saveGame();
+}
+
+clearLogBtn.addEventListener("click", () => {
+    battleLog = [];
+    renderBattleLog();
+    saveGame();
+});
 
 loadGame();

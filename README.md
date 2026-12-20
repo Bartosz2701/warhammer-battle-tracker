@@ -42,6 +42,7 @@
 
 ## Flow chart
 
+```mermaid
 flowchart TD
     Start([START: Otwarcie strony]) --> Load[Pobierz dane z localStorage]
     Load --> CheckData{Czy istnieją zapisane dane?}
@@ -59,6 +60,7 @@ flowchart TD
     CheckDead -- TAK --> Cross[Przekreśl + wpis do Dziennika] --> Save
     CheckDead -- NIE --> Save
     Action3 --> Crypto[Losowanie Web Crypto API] --> Save
+```
 
 # Warhammer 40k Battle Tracker
 
@@ -100,6 +102,7 @@ https://bartosz2701.github.io/warhammer-battle-tracker/
 
 ## Flow Chart
 
+```mermaid
 flowchart TD
     Start([START: Page Load]) --> Load[Read data from localStorage]
     Load --> CheckData{Saved state exists?}
@@ -117,3 +120,4 @@ flowchart TD
     CheckDead -- YES --> Cross[Cross out + add Battle Log entry] --> Save
     CheckDead -- NO --> Save
     Action3 --> Crypto[Web Crypto API roll] --> Save
+```
